@@ -1,0 +1,50 @@
+import jwt from 'jsonwebtoken';
+import { v4 as uuidv4 } from 'uuid';
+import crypto from 'crypto';
+import { supabase } from '../config/supabase.js';
+
+
+// Generate magic link token and store in DB
+// export const generateMagicLinkToken = async (userId) => {
+//   const token = crypto.randomBytes(32).toString('hex');
+//   const expiresAt = new Date();
+//   expiresAt.setMinutes(expiresAt.getMinutes() + 15); // 15 min
+
+//   await supabase.from('verification_tokens').insert([{
+//     user_id: userId,
+//     token,
+//     type: 'magic_link',
+//     expires_at: expiresAt,
+//     used: false
+//   }]);
+
+//   return token;
+// };
+
+// Generate access token (short-lived)
+export const generateAccessToken = (userId) => {
+  return jwt.sign({ userId }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15m' });
+};
+
+// Generate refresh token and store in DB
+export const generateRefreshToken = async (userId, ip = null, userAgent = null) => {
+  const token = uuidv4();
+  const expiresAt = new Date();
+  expiresAt.setDate(expiresAt.getDate() + 7); // 7 days
+
+  const { data, error } = await supabase.from('sessions').insert([{
+    id: uuidv4(),
+    user_id: userId,
+    refresh_token: token,
+    ip,
+    user_agent: userAgent,
+    created_at: new Date(),
+    expires_at: expiresAt
+  }]);
+  
+  if (error) {
+    console.error('Failed to insert session:', error);
+    throw new Error('Could not create refresh token');
+  }
+  return token;
+};
