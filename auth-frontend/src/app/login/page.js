@@ -69,6 +69,15 @@ export default function Login() {
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
+        <div className="mt-4 text-center">
+  <p className="text-gray-600 mb-2">Or</p>
+  <button
+    onClick={() => router.push("/magic/request")}
+    className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
+  >
+    Login via email only
+  </button>
+</div>
         <p className="mt-4 text-center text-gray-600">
           Don't have an account?{" "}
           <Link href="/signup" className="text-blue-600 hover:underline">

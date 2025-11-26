@@ -25,6 +25,7 @@ export default function Signup() {
       const data = await res.json();
       if (res.ok) {
         alert("Signup successful!");
+        alert("Please verify your email before logging in.");
         router.push("/login");
       } else {
         setError(data.error || "Signup failed");

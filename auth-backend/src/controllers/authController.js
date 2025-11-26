@@ -36,7 +36,7 @@ export const signup = async (req, res) => {
         await sendVerificationEmail(email, token);
 
         res.status(201).json({ message: 'User created', user: { id: newUser.id, email: newUser.email } });
-        
+
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal server error' });

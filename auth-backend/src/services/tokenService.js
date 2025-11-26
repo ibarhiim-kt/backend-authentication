@@ -5,21 +5,21 @@ import { supabase } from '../config/supabase.js';
 
 
 // Generate magic link token and store in DB
-// export const generateMagicLinkToken = async (userId) => {
-//   const token = crypto.randomBytes(32).toString('hex');
-//   const expiresAt = new Date();
-//   expiresAt.setMinutes(expiresAt.getMinutes() + 15); // 15 min
+export const generateMagicLinkToken = async (userId) => {
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = new Date();
+  expiresAt.setMinutes(expiresAt.getMinutes() + 15); // 15 min
 
-//   await supabase.from('verification_tokens').insert([{
-//     user_id: userId,
-//     token,
-//     type: 'magic_link',
-//     expires_at: expiresAt,
-//     used: false
-//   }]);
+  await supabase.from('verification_tokens').insert([{
+    user_id: userId,
+    token,
+    type: 'magic_link',
+    expires_at: expiresAt,
+    used: false
+  }]);
 
-//   return token;
-// };
+  return token;
+};
 
 // Generate access token (short-lived)
 export const generateAccessToken = (userId) => {

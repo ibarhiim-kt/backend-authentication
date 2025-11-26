@@ -3,8 +3,8 @@ import dotenv from 'dotenv';
 import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-;
-import authRoutes from './routes/auth.js'
+import magicRoutes from './routes/magic.js';
+import authRoutes from './routes/auth.js';
 // import oauthRoutes from './routes/oauth.js';
 import sessionRoutes from './routes/session.js';
 
@@ -21,6 +21,7 @@ app.use(cookieParser());
 app.use('/auth', authRoutes);
 // app.use('/oauth', oauthRoutes);
 app.use('/session', sessionRoutes);
+app.use('/magic', magicRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

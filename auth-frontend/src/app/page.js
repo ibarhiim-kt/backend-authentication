@@ -5,23 +5,22 @@ import { useRouter } from "next/navigation";
 export default function Home() {
   const router = useRouter();
   const [user, setUser] = useState(null);
-const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
     const checkAuth = async () => {
       try {
         const res = await fetch("http://localhost:4000/auth/profile", {
           method: "GET",
-          credentials: "include", // send refresh token cookie
+          credentials: "include",
         });
         const data = await res.json();
 
         if (!res.ok) {
-          router.push("/login"); // not authenticated → redirect
+          router.push("/login");
         } else {
-          setUser(data.user); // session valid → show page
+          setUser(data.user);
         }
-      } catch (err) {
-        router.push("/login"); // error → redirect
+      } catch (err) {// error → redirect
       }
     };
 
@@ -29,13 +28,13 @@ const [loading, setLoading] = useState(false);
   }, [router]);
 
   if (!user) return <p className="text-center mt-20">Loading...</p>;
-const handleLogout = async () => {
+  const handleLogout = async () => {
     setLoading(true);
     await fetch("http://localhost:4000/auth/logout", {
       method: "POST",
-      credentials: "include", // important to include cookies
+      credentials: "include", 
     });
-    window.location.href = "/login"; // redirect after logout
+    window.location.href = "/login"; 
   };
   return (
     <div className="min-h-screen flex items-center justify-center">
