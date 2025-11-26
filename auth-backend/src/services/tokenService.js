@@ -48,3 +48,27 @@ export const generateRefreshToken = async (userId, ip = null, userAgent = null) 
   }
   return token;
 };
+
+export const generateEmailVerificationToken = async (userId) => {
+  const token = crypto.randomBytes(32).toString("hex");
+  const expiresAt = new Date();
+  expiresAt.setHours(expiresAt.getHours() + 24); // valid for 24 hrs
+
+  const { error } = await supabase.from("verification_tokens").insert([
+    {
+      id: crypto.randomUUID(),
+      user_id: userId,
+      token,
+      type: "email_verification",
+      expires_at: expiresAt,
+      used: false,
+    },
+  ]);
+
+  if (error) {
+    console.error("Could not create verification token:", error);
+    throw new Error("Could not create verification token");
+  }
+
+  return token;
+};
